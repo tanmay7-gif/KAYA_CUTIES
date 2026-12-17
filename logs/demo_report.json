@@ -1,0 +1,58 @@
+{
+  "hardware": {
+    "os": "Windows 11 (10.0.26300)",
+    "cpu": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+    "cores_logical": 8,
+    "ram_gb": 7.7,
+    "gpu": "Intel(R) UHD Graphics 620"
+  },
+  "model": "qwen2.5:0.5b",
+  "target_budget_ms": 1500.0,
+  "results": [
+    {
+      "scenario": "1. Terminal Error Fix",
+      "detected_task": "terminal_error",
+      "capture_ms": 12.0,
+      "ocr_ms": 190.6,
+      "classify_ms": 4.17,
+      "llm_ms": 1113.7,
+      "total_ms": 1320.6,
+      "under_budget": true,
+      "output_preview": "pip install pandas",
+      "action_summary": "Copied command to clipboard (dry-run mode).",
+      "csv_valid": null
+    },
+    {
+      "scenario": "2. PDF Table -> CSV",
+      "detected_task": "pdf_table",
+      "capture_ms": 12.0,
+      "ocr_ms": 224.1,
+      "classify_ms": 0.92,
+      "llm_ms": 1.0,
+      "total_ms": 238.0,
+      "under_budget": true,
+      "output_preview": "Quarter,Region,Revenue,Growth\nQI 2026,North,\"$142,000\",\nQ2 2026,Europe,\"$198,500\",+ 18%\nQ3 2026,APAC,\"$231,400\",+24%\nQ4 2026,LATAM,\"$115,200\",",
+      "action_summary": "Saved CSV to q3_revenue_report_20261217_130033.csv and copied table to clipboard.",
+      "csv_valid": true
+    },
+    {
+      "scenario": "3. Reply Draft",
+      "detected_task": "reply_draft",
+      "capture_ms": 12.0,
+      "ocr_ms": 149.2,
+      "classify_ms": 0.72,
+      "llm_ms": 1855.6,
+      "total_ms": 2017.6,
+      "under_budget": false,
+      "output_preview": "4:30 PM works! I will send the slides shortly.",
+      "action_summary": "Copied approved draft to clipboard (press Ctrl+V to paste).",
+      "csv_valid": null
+    }
+  ],
+  "network_audit": {
+    "loopback_connections_count": 3,
+    "external_connections_count": 0,
+    "os_netstat_external_python_ollama": [],
+    "zero_network_verified": true
+  }
+}
